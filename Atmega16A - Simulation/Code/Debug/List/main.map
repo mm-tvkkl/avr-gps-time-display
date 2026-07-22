@@ -1,0 +1,41 @@
+RAM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+gps_buffer                                                                        0x0202     120
+_base_y                                                                           0x027A       4
+
+EEPROM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+
+Register Allocation
+Variable                                                                          Register  Size
+------------------------------------------------------------------------------------------------
+gps_index                                                                         R5           1
+gps_data_ready                                                                    R2.0      1bit
+hour                                                                              R4           1
+minute                                                                            R7           1
+time_valid                                                                        R2.1      1bit
+lcd_timer                                                                         R8,R9        2
+send_timer                                                                        R10,R11      2
+_lcd_x                                                                            R6           1
+_lcd_y                                                                            R13          1
+_lcd_maxx                                                                         R12          1
+
+FLASH Allocation [words]
+Function                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+parse_gps_time                                                                    0x000CB    105
+send_gps_test                                                                     0x00134     19
+usart_rx_isr                                                                      0x00147     42
+main                                                                              0x00171     98
+strchr                                                                            0x001D3     13
+strlen                                                                            0x001E0     12
+strstr                                                                            0x001EC     23
+_lcd_write_nibble_G101                                                            0x00203     20
+_lcd_write_data                                                                   0x00217     12
+lcd_gotoxy                                                                        0x00223     13
+lcd_clear                                                                         0x00230     10
+lcd_putchar                                                                       0x0023A     21
+lcd_puts                                                                          0x0024F     17
+lcd_init                                                                          0x00260     42

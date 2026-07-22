@@ -1,0 +1,39 @@
+RAM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+gps_buffer                                                                        0x0196     120
+_base_y                                                                           0x020E       4
+
+EEPROM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+
+Register Allocation
+Variable                                                                          Register  Size
+------------------------------------------------------------------------------------------------
+gps_index                                                                         R5           1
+gps_data_ready                                                                    R2.0      1bit
+hour                                                                              R4           1
+minute                                                                            R7           1
+time_valid                                                                        R2.1      1bit
+_lcd_x                                                                            R6           1
+_lcd_y                                                                            R9           1
+_lcd_maxx                                                                         R8           1
+
+FLASH Allocation [words]
+Function                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+parse_gps_time                                                                    0x0009B     87
+usart_rx_isr                                                                      0x000F2     39
+main                                                                              0x00119     83
+strchr                                                                            0x0016C     13
+strlen                                                                            0x00179     12
+strstr                                                                            0x00185     23
+_lcd_write_nibble_G101                                                            0x0019C     20
+_lcd_write_data                                                                   0x001B0     12
+lcd_gotoxy                                                                        0x001BC     13
+lcd_clear                                                                         0x001C9     10
+lcd_putchar                                                                       0x001D3     21
+lcd_puts                                                                          0x001E8     15
+lcd_putsf                                                                         0x001F7     19
+lcd_init                                                                          0x0020A     42

@@ -1,0 +1,2198 @@
+
+AVRASM ver. 2.1.30  D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm Thu Jul 09 23:45:15 2026
+
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1090): warning: Register r4 already defined by the .DEF directive
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1091): warning: Register r3 already defined by the .DEF directive
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1092): warning: Register r6 already defined by the .DEF directive
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1093): warning: Register r5 already defined by the .DEF directive
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1094): warning: Register r8 already defined by the .DEF directive
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1095): warning: Register r7 already defined by the .DEF directive
+                 
+                 
+                 ;CodeVisionAVR C Compiler V3.14 Advanced
+                 ;(C) Copyright 1998-2014 Pavel Haiduc, HP InfoTech s.r.l.
+                 ;http://www.hpinfotech.com
+                 
+                 ;Build configuration    : Debug
+                 ;Chip type              : ATmega328P
+                 ;Program type           : Application
+                 ;Clock frequency        : 1.000000 MHz
+                 ;Memory model           : Small
+                 ;Optimize for           : Size
+                 ;(s)printf features     : int, width
+                 ;(s)scanf features      : int, width
+                 ;External RAM size      : 0
+                 ;Data Stack size        : 512 byte(s)
+                 ;Heap size              : 0 byte(s)
+                 ;Promote 'char' to 'int': Yes
+                 ;'char' is unsigned     : Yes
+                 ;8 bit enums            : Yes
+                 ;Global 'const' stored in FLASH: Yes
+                 ;Enhanced function parameter passing: Yes
+                 ;Enhanced core instructions: On
+                 ;Automatic register allocation for global variables: On
+                 ;Smart register allocation: On
+                 
+                 	#define _MODEL_SMALL_
+                 
+                 	#pragma AVRPART ADMIN PART_NAME ATmega328P
+                 	#pragma AVRPART MEMORY PROG_FLASH 32768
+                 	#pragma AVRPART MEMORY EEPROM 1024
+                 	#pragma AVRPART MEMORY INT_SRAM SIZE 2048
+                 	#pragma AVRPART MEMORY INT_SRAM START_ADDR 0x100
+                 
+                 	#define CALL_SUPPORTED 1
+                 
+                 	.LISTMAC
+                 	.EQU EERE=0x0
+                 	.EQU EEWE=0x1
+                 	.EQU EEMWE=0x2
+                 	.EQU UDRE=0x5
+                 	.EQU RXC=0x7
+                 	.EQU EECR=0x1F
+                 	.EQU EEDR=0x20
+                 	.EQU EEARL=0x21
+                 	.EQU EEARH=0x22
+                 	.EQU SPSR=0x2D
+                 	.EQU SPDR=0x2E
+                 	.EQU SMCR=0x33
+                 	.EQU MCUSR=0x34
+                 	.EQU MCUCR=0x35
+                 	.EQU WDTCSR=0x60
+                 	.EQU UCSR0A=0xC0
+                 	.EQU UDR0=0xC6
+                 	.EQU SPL=0x3D
+                 	.EQU SPH=0x3E
+                 	.EQU SREG=0x3F
+                 	.EQU GPIOR0=0x1E
+                 
+                 	.DEF R0X0=R0
+                 	.DEF R0X1=R1
+                 	.DEF R0X2=R2
+                 	.DEF R0X3=R3
+                 	.DEF R0X4=R4
+                 	.DEF R0X5=R5
+                 	.DEF R0X6=R6
+                 	.DEF R0X7=R7
+                 	.DEF R0X8=R8
+                 	.DEF R0X9=R9
+                 	.DEF R0XA=R10
+                 	.DEF R0XB=R11
+                 	.DEF R0XC=R12
+                 	.DEF R0XD=R13
+                 	.DEF R0XE=R14
+                 	.DEF R0XF=R15
+                 	.DEF R0X10=R16
+                 	.DEF R0X11=R17
+                 	.DEF R0X12=R18
+                 	.DEF R0X13=R19
+                 	.DEF R0X14=R20
+                 	.DEF R0X15=R21
+                 	.DEF R0X16=R22
+                 	.DEF R0X17=R23
+                 	.DEF R0X18=R24
+                 	.DEF R0X19=R25
+                 	.DEF R0X1A=R26
+                 	.DEF R0X1B=R27
+                 	.DEF R0X1C=R28
+                 	.DEF R0X1D=R29
+                 	.DEF R0X1E=R30
+                 	.DEF R0X1F=R31
+                 
+                 	.EQU __SRAM_START=0x0100
+                 	.EQU __SRAM_END=0x08FF
+                 	.EQU __DSTACK_SIZE=0x0200
+                 	.EQU __HEAP_SIZE=0x0000
+                 	.EQU __CLEAR_SRAM_SIZE=__SRAM_END-__SRAM_START+1
+                 
+                 	.MACRO __CPD1N
+                 	CPI  R30,LOW(@0)
+                 	LDI  R26,HIGH(@0)
+                 	CPC  R31,R26
+                 	LDI  R26,BYTE3(@0)
+                 	CPC  R22,R26
+                 	LDI  R26,BYTE4(@0)
+                 	CPC  R23,R26
+                 	.ENDM
+                 
+                 	.MACRO __CPD2N
+                 	CPI  R26,LOW(@0)
+                 	LDI  R30,HIGH(@0)
+                 	CPC  R27,R30
+                 	LDI  R30,BYTE3(@0)
+                 	CPC  R24,R30
+                 	LDI  R30,BYTE4(@0)
+                 	CPC  R25,R30
+                 	.ENDM
+                 
+                 	.MACRO __CPWRR
+                 	CP   R@0,R@2
+                 	CPC  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __CPWRN
+                 	CPI  R@0,LOW(@2)
+                 	LDI  R30,HIGH(@2)
+                 	CPC  R@1,R30
+                 	.ENDM
+                 
+                 	.MACRO __ADDB1MN
+                 	SUBI R30,LOW(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDB2MN
+                 	SUBI R26,LOW(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDW1MN
+                 	SUBI R30,LOW(-@0-(@1))
+                 	SBCI R31,HIGH(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDW2MN
+                 	SUBI R26,LOW(-@0-(@1))
+                 	SBCI R27,HIGH(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDW1FN
+                 	SUBI R30,LOW(-2*@0-(@1))
+                 	SBCI R31,HIGH(-2*@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDD1FN
+                 	SUBI R30,LOW(-2*@0-(@1))
+                 	SBCI R31,HIGH(-2*@0-(@1))
+                 	SBCI R22,BYTE3(-2*@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDD1N
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	SBCI R22,BYTE3(-@0)
+                 	SBCI R23,BYTE4(-@0)
+                 	.ENDM
+                 
+                 	.MACRO __ADDD2N
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	SBCI R24,BYTE3(-@0)
+                 	SBCI R25,BYTE4(-@0)
+                 	.ENDM
+                 
+                 	.MACRO __SUBD1N
+                 	SUBI R30,LOW(@0)
+                 	SBCI R31,HIGH(@0)
+                 	SBCI R22,BYTE3(@0)
+                 	SBCI R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __SUBD2N
+                 	SUBI R26,LOW(@0)
+                 	SBCI R27,HIGH(@0)
+                 	SBCI R24,BYTE3(@0)
+                 	SBCI R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ANDBMNN
+                 	LDS  R30,@0+(@1)
+                 	ANDI R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	.ENDM
+                 
+                 	.MACRO __ANDWMNN
+                 	LDS  R30,@0+(@1)
+                 	ANDI R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	LDS  R30,@0+(@1)+1
+                 	ANDI R30,HIGH(@2)
+                 	STS  @0+(@1)+1,R30
+                 	.ENDM
+                 
+                 	.MACRO __ANDD1N
+                 	ANDI R30,LOW(@0)
+                 	ANDI R31,HIGH(@0)
+                 	ANDI R22,BYTE3(@0)
+                 	ANDI R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ANDD2N
+                 	ANDI R26,LOW(@0)
+                 	ANDI R27,HIGH(@0)
+                 	ANDI R24,BYTE3(@0)
+                 	ANDI R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ORBMNN
+                 	LDS  R30,@0+(@1)
+                 	ORI  R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	.ENDM
+                 
+                 	.MACRO __ORWMNN
+                 	LDS  R30,@0+(@1)
+                 	ORI  R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	LDS  R30,@0+(@1)+1
+                 	ORI  R30,HIGH(@2)
+                 	STS  @0+(@1)+1,R30
+                 	.ENDM
+                 
+                 	.MACRO __ORD1N
+                 	ORI  R30,LOW(@0)
+                 	ORI  R31,HIGH(@0)
+                 	ORI  R22,BYTE3(@0)
+                 	ORI  R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ORD2N
+                 	ORI  R26,LOW(@0)
+                 	ORI  R27,HIGH(@0)
+                 	ORI  R24,BYTE3(@0)
+                 	ORI  R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __DELAY_USB
+                 	LDI  R24,LOW(@0)
+                 __DELAY_USB_LOOP:
+                 	DEC  R24
+                 	BRNE __DELAY_USB_LOOP
+                 	.ENDM
+                 
+                 	.MACRO __DELAY_USW
+                 	LDI  R24,LOW(@0)
+                 	LDI  R25,HIGH(@0)
+                 __DELAY_USW_LOOP:
+                 	SBIW R24,1
+                 	BRNE __DELAY_USW_LOOP
+                 	.ENDM
+                 
+                 	.MACRO __GETD1S
+                 	LDD  R30,Y+@0
+                 	LDD  R31,Y+@0+1
+                 	LDD  R22,Y+@0+2
+                 	LDD  R23,Y+@0+3
+                 	.ENDM
+                 
+                 	.MACRO __GETD2S
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	LDD  R24,Y+@0+2
+                 	LDD  R25,Y+@0+3
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1S
+                 	STD  Y+@0,R30
+                 	STD  Y+@0+1,R31
+                 	STD  Y+@0+2,R22
+                 	STD  Y+@0+3,R23
+                 	.ENDM
+                 
+                 	.MACRO __PUTD2S
+                 	STD  Y+@0,R26
+                 	STD  Y+@0+1,R27
+                 	STD  Y+@0+2,R24
+                 	STD  Y+@0+3,R25
+                 	.ENDM
+                 
+                 	.MACRO __PUTDZ2
+                 	STD  Z+@0,R26
+                 	STD  Z+@0+1,R27
+                 	STD  Z+@0+2,R24
+                 	STD  Z+@0+3,R25
+                 	.ENDM
+                 
+                 	.MACRO __CLRD1S
+                 	STD  Y+@0,R30
+                 	STD  Y+@0+1,R30
+                 	STD  Y+@0+2,R30
+                 	STD  Y+@0+3,R30
+                 	.ENDM
+                 
+                 	.MACRO __POINTB1MN
+                 	LDI  R30,LOW(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTW1MN
+                 	LDI  R30,LOW(@0+(@1))
+                 	LDI  R31,HIGH(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTD1M
+                 	LDI  R30,LOW(@0)
+                 	LDI  R31,HIGH(@0)
+                 	LDI  R22,BYTE3(@0)
+                 	LDI  R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __POINTW1FN
+                 	LDI  R30,LOW(2*@0+(@1))
+                 	LDI  R31,HIGH(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTD1FN
+                 	LDI  R30,LOW(2*@0+(@1))
+                 	LDI  R31,HIGH(2*@0+(@1))
+                 	LDI  R22,BYTE3(2*@0+(@1))
+                 	LDI  R23,BYTE4(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTB2MN
+                 	LDI  R26,LOW(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTW2MN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTW2FN
+                 	LDI  R26,LOW(2*@0+(@1))
+                 	LDI  R27,HIGH(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTD2FN
+                 	LDI  R26,LOW(2*@0+(@1))
+                 	LDI  R27,HIGH(2*@0+(@1))
+                 	LDI  R24,BYTE3(2*@0+(@1))
+                 	LDI  R25,BYTE4(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTBRM
+                 	LDI  R@0,LOW(@1)
+                 	.ENDM
+                 
+                 	.MACRO __POINTWRM
+                 	LDI  R@0,LOW(@2)
+                 	LDI  R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __POINTBRMN
+                 	LDI  R@0,LOW(@1+(@2))
+                 	.ENDM
+                 
+                 	.MACRO __POINTWRMN
+                 	LDI  R@0,LOW(@2+(@3))
+                 	LDI  R@1,HIGH(@2+(@3))
+                 	.ENDM
+                 
+                 	.MACRO __POINTWRFN
+                 	LDI  R@0,LOW(@2*2+(@3))
+                 	LDI  R@1,HIGH(@2*2+(@3))
+                 	.ENDM
+                 
+                 	.MACRO __GETD1N
+                 	LDI  R30,LOW(@0)
+                 	LDI  R31,HIGH(@0)
+                 	LDI  R22,BYTE3(@0)
+                 	LDI  R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __GETD2N
+                 	LDI  R26,LOW(@0)
+                 	LDI  R27,HIGH(@0)
+                 	LDI  R24,BYTE3(@0)
+                 	LDI  R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __GETB1MN
+                 	LDS  R30,@0+(@1)
+                 	.ENDM
+                 
+                 	.MACRO __GETB1HMN
+                 	LDS  R31,@0+(@1)
+                 	.ENDM
+                 
+                 	.MACRO __GETW1MN
+                 	LDS  R30,@0+(@1)
+                 	LDS  R31,@0+(@1)+1
+                 	.ENDM
+                 
+                 	.MACRO __GETD1MN
+                 	LDS  R30,@0+(@1)
+                 	LDS  R31,@0+(@1)+1
+                 	LDS  R22,@0+(@1)+2
+                 	LDS  R23,@0+(@1)+3
+                 	.ENDM
+                 
+                 	.MACRO __GETBRMN
+                 	LDS  R@0,@1+(@2)
+                 	.ENDM
+                 
+                 	.MACRO __GETWRMN
+                 	LDS  R@0,@2+(@3)
+                 	LDS  R@1,@2+(@3)+1
+                 	.ENDM
+                 
+                 	.MACRO __GETWRZ
+                 	LDD  R@0,Z+@2
+                 	LDD  R@1,Z+@2+1
+                 	.ENDM
+                 
+                 	.MACRO __GETD2Z
+                 	LDD  R26,Z+@0
+                 	LDD  R27,Z+@0+1
+                 	LDD  R24,Z+@0+2
+                 	LDD  R25,Z+@0+3
+                 	.ENDM
+                 
+                 	.MACRO __GETB2MN
+                 	LDS  R26,@0+(@1)
+                 	.ENDM
+                 
+                 	.MACRO __GETW2MN
+                 	LDS  R26,@0+(@1)
+                 	LDS  R27,@0+(@1)+1
+                 	.ENDM
+                 
+                 	.MACRO __GETD2MN
+                 	LDS  R26,@0+(@1)
+                 	LDS  R27,@0+(@1)+1
+                 	LDS  R24,@0+(@1)+2
+                 	LDS  R25,@0+(@1)+3
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1MN
+                 	STS  @0+(@1),R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1MN
+                 	STS  @0+(@1),R30
+                 	STS  @0+(@1)+1,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1MN
+                 	STS  @0+(@1),R30
+                 	STS  @0+(@1)+1,R31
+                 	STS  @0+(@1)+2,R22
+                 	STS  @0+(@1)+3,R23
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1EN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMWRB
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1EN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMWRW
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1EN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMWRD
+                 	.ENDM
+                 
+                 	.MACRO __PUTBR0MN
+                 	STS  @0+(@1),R0
+                 	.ENDM
+                 
+                 	.MACRO __PUTBMRN
+                 	STS  @0+(@1),R@2
+                 	.ENDM
+                 
+                 	.MACRO __PUTWMRN
+                 	STS  @0+(@1),R@2
+                 	STS  @0+(@1)+1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __PUTBZR
+                 	STD  Z+@1,R@0
+                 	.ENDM
+                 
+                 	.MACRO __PUTWZR
+                 	STD  Z+@2,R@0
+                 	STD  Z+@2+1,R@1
+                 	.ENDM
+                 
+                 	.MACRO __GETW1R
+                 	MOV  R30,R@0
+                 	MOV  R31,R@1
+                 	.ENDM
+                 
+                 	.MACRO __GETW2R
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	.ENDM
+                 
+                 	.MACRO __GETWRN
+                 	LDI  R@0,LOW(@2)
+                 	LDI  R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1R
+                 	MOV  R@0,R30
+                 	MOV  R@1,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTW2R
+                 	MOV  R@0,R26
+                 	MOV  R@1,R27
+                 	.ENDM
+                 
+                 	.MACRO __ADDWRN
+                 	SUBI R@0,LOW(-@2)
+                 	SBCI R@1,HIGH(-@2)
+                 	.ENDM
+                 
+                 	.MACRO __ADDWRR
+                 	ADD  R@0,R@2
+                 	ADC  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __SUBWRN
+                 	SUBI R@0,LOW(@2)
+                 	SBCI R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __SUBWRR
+                 	SUB  R@0,R@2
+                 	SBC  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __ANDWRN
+                 	ANDI R@0,LOW(@2)
+                 	ANDI R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __ANDWRR
+                 	AND  R@0,R@2
+                 	AND  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __ORWRN
+                 	ORI  R@0,LOW(@2)
+                 	ORI  R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __ORWRR
+                 	OR   R@0,R@2
+                 	OR   R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __EORWRR
+                 	EOR  R@0,R@2
+                 	EOR  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __GETWRS
+                 	LDD  R@0,Y+@2
+                 	LDD  R@1,Y+@2+1
+                 	.ENDM
+                 
+                 	.MACRO __PUTBSR
+                 	STD  Y+@1,R@0
+                 	.ENDM
+                 
+                 	.MACRO __PUTWSR
+                 	STD  Y+@2,R@0
+                 	STD  Y+@2+1,R@1
+                 	.ENDM
+                 
+                 	.MACRO __MOVEWRR
+                 	MOV  R@0,R@2
+                 	MOV  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __INWR
+                 	IN   R@0,@2
+                 	IN   R@1,@2+1
+                 	.ENDM
+                 
+                 	.MACRO __OUTWR
+                 	OUT  @2+1,R@1
+                 	OUT  @2,R@0
+                 	.ENDM
+                 
+                 	.MACRO __CALL1MN
+                 	LDS  R30,@0+(@1)
+                 	LDS  R31,@0+(@1)+1
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __CALL1FN
+                 	LDI  R30,LOW(2*@0+(@1))
+                 	LDI  R31,HIGH(2*@0+(@1))
+                 	CALL __GETW1PF
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __CALL2EN
+                 	PUSH R26
+                 	PUSH R27
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMRDW
+                 	POP  R27
+                 	POP  R26
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __CALL2EX
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	CALL __EEPROMRDD
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __GETW1STACK
+                 	IN   R30,SPL
+                 	IN   R31,SPH
+                 	ADIW R30,@0+1
+                 	LD   R0,Z+
+                 	LD   R31,Z
+                 	MOV  R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETD1STACK
+                 	IN   R30,SPL
+                 	IN   R31,SPH
+                 	ADIW R30,@0+1
+                 	LD   R0,Z+
+                 	LD   R1,Z+
+                 	LD   R22,Z
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __NBST
+                 	BST  R@0,@1
+                 	IN   R30,SREG
+                 	LDI  R31,0x40
+                 	EOR  R30,R31
+                 	OUT  SREG,R30
+                 	.ENDM
+                 
+                 
+                 	.MACRO __PUTB1SN
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SN
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SN
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1SNS
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	ADIW R26,@1
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SNS
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	ADIW R26,@1
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SNS
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	ADIW R26,@1
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1PMN
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1PMN
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1PMN
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1PMNS
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	ADIW R26,@1
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1PMNS
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	ADIW R26,@1
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1PMNS
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	ADIW R26,@1
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RN
+                 	MOVW R26,R@0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RN
+                 	MOVW R26,R@0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RN
+                 	MOVW R26,R@0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RNS
+                 	MOVW R26,R@0
+                 	ADIW R26,@1
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RNS
+                 	MOVW R26,R@0
+                 	ADIW R26,@1
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RNS
+                 	MOVW R26,R@0
+                 	ADIW R26,@1
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RON
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RON
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RON
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RONS
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	ADIW R26,@2
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RONS
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	ADIW R26,@2
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RONS
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	ADIW R26,@2
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 
+                 	.MACRO __GETB1SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R30,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETB1HSX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R31,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETW1SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R0,Z+
+                 	LD   R31,Z
+                 	MOV  R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETD1SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R0,Z+
+                 	LD   R1,Z+
+                 	LD   R22,Z+
+                 	LD   R23,Z
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETB2SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R26,X
+                 	.ENDM
+                 
+                 	.MACRO __GETW2SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETD2SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R1,X+
+                 	LD   R24,X+
+                 	LD   R25,X
+                 	MOVW R26,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETBRSX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@1)
+                 	SBCI R31,HIGH(-@1)
+                 	LD   R@0,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETWRSX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@2)
+                 	SBCI R31,HIGH(-@2)
+                 	LD   R@0,Z+
+                 	LD   R@1,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETBRSX2
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	LD   R@0,X
+                 	.ENDM
+                 
+                 	.MACRO __GETWRSX2
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	LD   R@0,X+
+                 	LD   R@1,X
+                 	.ENDM
+                 
+                 	.MACRO __LSLW8SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R31,Z
+                 	CLR  R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X+,R31
+                 	ST   X+,R22
+                 	ST   X,R23
+                 	.ENDM
+                 
+                 	.MACRO __CLRW1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __CLRD1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X+,R30
+                 	ST   X+,R30
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTB2SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	ST   Z,R26
+                 	.ENDM
+                 
+                 	.MACRO __PUTW2SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	ST   Z+,R26
+                 	ST   Z,R27
+                 	.ENDM
+                 
+                 	.MACRO __PUTD2SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	ST   Z+,R26
+                 	ST   Z+,R27
+                 	ST   Z+,R24
+                 	ST   Z,R25
+                 	.ENDM
+                 
+                 	.MACRO __PUTBSRX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@1)
+                 	SBCI R31,HIGH(-@1)
+                 	ST   Z,R@0
+                 	.ENDM
+                 
+                 	.MACRO __PUTWSRX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@2)
+                 	SBCI R31,HIGH(-@2)
+                 	ST   Z+,R@0
+                 	ST   Z,R@1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1SNX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SNX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SNX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X+,R31
+                 	ST   X+,R22
+                 	ST   X,R23
+                 	.ENDM
+                 
+                 	.MACRO __MULBRR
+                 	MULS R@0,R@1
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __MULBRRU
+                 	MUL  R@0,R@1
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __MULBRR0
+                 	MULS R@0,R@1
+                 	.ENDM
+                 
+                 	.MACRO __MULBRRU0
+                 	MUL  R@0,R@1
+                 	.ENDM
+                 
+                 	.MACRO __MULBNWRU
+                 	LDI  R26,@2
+                 	MUL  R26,R@0
+                 	MOVW R30,R0
+                 	MUL  R26,R@1
+                 	ADD  R31,R0
+                 	.ENDM
+                 
+                 ;NAME DEFINITIONS FOR GLOBAL VARIABLES ALLOCATED TO REGISTERS
+                 	.DEF _gps_index=R4
+                 	.DEF _hour=R3
+                 	.DEF _minute=R6
+                 	.DEF __lcd_x=R5
+                 	.DEF __lcd_y=R8
+                 	.DEF __lcd_maxx=R7
+                 
+                 ;GPIOR0 INITIALIZATION VALUE
+                 	.EQU __GPIOR0_INIT=0x00
+                 
+                 	.CSEG
+                 	.ORG 0x00
+                 
+                 ;START OF CODE MARKER
+                 __START_OF_CODE:
+                 
+                 ;INTERRUPT VECTORS
+000000 940c 0069 	JMP  __RESET
+000002 940c 0000 	JMP  0x00
+000004 940c 0000 	JMP  0x00
+000006 940c 0000 	JMP  0x00
+000008 940c 0000 	JMP  0x00
+00000a 940c 0000 	JMP  0x00
+00000c 940c 0000 	JMP  0x00
+00000e 940c 0000 	JMP  0x00
+000010 940c 0000 	JMP  0x00
+000012 940c 0000 	JMP  0x00
+000014 940c 0000 	JMP  0x00
+000016 940c 0000 	JMP  0x00
+000018 940c 0000 	JMP  0x00
+00001a 940c 0000 	JMP  0x00
+00001c 940c 0000 	JMP  0x00
+00001e 940c 0000 	JMP  0x00
+000020 940c 0000 	JMP  0x00
+000022 940c 0000 	JMP  0x00
+000024 940c 00ee 	JMP  _usart_rx_isr
+000026 940c 0000 	JMP  0x00
+000028 940c 0000 	JMP  0x00
+00002a 940c 0000 	JMP  0x00
+00002c 940c 0000 	JMP  0x00
+00002e 940c 0000 	JMP  0x00
+000030 940c 0000 	JMP  0x00
+000032 940c 0000 	JMP  0x00
+                 
+                 ;GLOBAL REGISTER VARIABLES INITIALIZATION
+                 __REG_VARS:
+000034 0000
+000035 0000      	.DB  0x0,0x0,0x0,0x0
+                 
+                 _0x0:
+000036 4724
+000037 5250
+000038 434d
+000039 2400      	.DB  0x24,0x47,0x50,0x52,0x4D,0x43,0x0,0x24
+00003a 5047
+00003b 4747
+00003c 0041
+00003d 6954      	.DB  0x47,0x50,0x47,0x47,0x41,0x0,0x54,0x69
+00003e 656d
+00003f 203a
+000040 2000
+000041 2020      	.DB  0x6D,0x65,0x3A,0x20,0x0,0x20,0x20,0x20
+000042 2020
+000043 4700
+000044 5350
+000045 5320      	.DB  0x20,0x20,0x0,0x47,0x50,0x53,0x20,0x53
+000046 6e79
+000047 6563
+000048 2064
+000049 5700      	.DB  0x79,0x6E,0x63,0x65,0x64,0x20,0x0,0x57
+00004a 6961
+00004b 6974
+00004c 676e
+00004d 6620      	.DB  0x61,0x69,0x74,0x69,0x6E,0x67,0x20,0x66
+00004e 726f
+00004f 4720
+000050 5350
+D:\University\Term 6\Microcontroller\Project\ATmega328P\Code\Debug\List\main.asm(1145): warning: .cseg .db misalignment - padding zero byte
+000051 0000      	.DB  0x6F,0x72,0x20,0x47,0x50,0x53,0x0
+                 _0x2020003:
+000052 c080      	.DB  0x80,0xC0
+                 
+                 __GLOBAL_INI_TBL:
+000053 0004      	.DW  0x04
+000054 0003      	.DW  0x03
+000055 0068      	.DW  __REG_VARS*2
+                 
+000056 0007      	.DW  0x07
+000057 0300      	.DW  _0x4
+000058 006c      	.DW  _0x0*2
+                 
+000059 0007      	.DW  0x07
+00005a 0307      	.DW  _0x4+7
+00005b 0073      	.DW  _0x0*2+7
+                 
+00005c 0007      	.DW  0x07
+00005d 030e      	.DW  _0x1B
+00005e 007a      	.DW  _0x0*2+14
+                 
+00005f 0006      	.DW  0x06
+000060 0315      	.DW  _0x1B+7
+000061 0081      	.DW  _0x0*2+21
+                 
+000062 0010      	.DW  0x10
+000063 031b      	.DW  _0x1B+13
+000064 0093      	.DW  _0x0*2+39
+                 
+000065 0002      	.DW  0x02
+000066 03a3      	.DW  __base_y_G101
+000067 00a4      	.DW  _0x2020003*2
+                 
+                 _0xFFFFFFFF:
+000068 0000      	.DW  0
+                 
+                 #define __GLOBAL_INI_TBL_PRESENT 1
+                 
+                 __RESET:
+000069 94f8      	CLI
+00006a 27ee      	CLR  R30
+00006b bbef      	OUT  EECR,R30
+                 
+                 ;INTERRUPT VECTORS ARE PLACED
+                 ;AT THE START OF FLASH
+00006c e0f1      	LDI  R31,1
+00006d bff5      	OUT  MCUCR,R31
+00006e bfe5      	OUT  MCUCR,R30
+                 
+                 ;CLEAR R2-R14
+00006f e08d      	LDI  R24,(14-2)+1
+000070 e0a2      	LDI  R26,2
+000071 27bb      	CLR  R27
+                 __CLEAR_REG:
+000072 93ed      	ST   X+,R30
+000073 958a      	DEC  R24
+000074 f7e9      	BRNE __CLEAR_REG
+                 
+                 ;CLEAR SRAM
+000075 e080      	LDI  R24,LOW(__CLEAR_SRAM_SIZE)
+000076 e098      	LDI  R25,HIGH(__CLEAR_SRAM_SIZE)
+000077 e0a0      	LDI  R26,LOW(__SRAM_START)
+000078 e0b1      	LDI  R27,HIGH(__SRAM_START)
+                 __CLEAR_SRAM:
+000079 93ed      	ST   X+,R30
+00007a 9701      	SBIW R24,1
+00007b f7e9      	BRNE __CLEAR_SRAM
+                 
+                 ;GLOBAL VARIABLES INITIALIZATION
+00007c eae6      	LDI  R30,LOW(__GLOBAL_INI_TBL*2)
+00007d e0f0      	LDI  R31,HIGH(__GLOBAL_INI_TBL*2)
+                 __GLOBAL_INI_NEXT:
+00007e 9185      	LPM  R24,Z+
+00007f 9195      	LPM  R25,Z+
+000080 9700      	SBIW R24,0
+000081 f061      	BREQ __GLOBAL_INI_END
+000082 91a5      	LPM  R26,Z+
+000083 91b5      	LPM  R27,Z+
+000084 9005      	LPM  R0,Z+
+000085 9015      	LPM  R1,Z+
+000086 01bf      	MOVW R22,R30
+000087 01f0      	MOVW R30,R0
+                 __GLOBAL_INI_LOOP:
+000088 9005      	LPM  R0,Z+
+000089 920d      	ST   X+,R0
+00008a 9701      	SBIW R24,1
+00008b f7e1      	BRNE __GLOBAL_INI_LOOP
+00008c 01fb      	MOVW R30,R22
+00008d cff0      	RJMP __GLOBAL_INI_NEXT
+                 __GLOBAL_INI_END:
+                 
+                 ;GPIOR0 INITIALIZATION
+00008e e0e0      	LDI  R30,__GPIOR0_INIT
+00008f bbee      	OUT  GPIOR0,R30
+                 
+                 ;HARDWARE STACK POINTER INITIALIZATION
+000090 efef      	LDI  R30,LOW(__SRAM_END-__HEAP_SIZE)
+000091 bfed      	OUT  SPL,R30
+000092 e0e8      	LDI  R30,HIGH(__SRAM_END-__HEAP_SIZE)
+000093 bfee      	OUT  SPH,R30
+                 
+                 ;DATA STACK POINTER INITIALIZATION
+000094 e0c0      	LDI  R28,LOW(__SRAM_START+__DSTACK_SIZE)
+000095 e0d3      	LDI  R29,HIGH(__SRAM_START+__DSTACK_SIZE)
+                 
+000096 940c 0116 	JMP  _main
+                 
+                 	.ESEG
+                 	.ORG 0
+                 
+                 	.DSEG
+                 	.ORG 0x300
+                 
+                 	.CSEG
+                 ;#include <mega328p.h>
+                 	#ifndef __SLEEP_DEFINED__
+                 	#define __SLEEP_DEFINED__
+                 	.EQU __se_bit=0x01
+                 	.EQU __sm_mask=0x0E
+                 	.EQU __sm_adc_noise_red=0x02
+                 	.EQU __sm_powerdown=0x04
+                 	.EQU __sm_powersave=0x06
+                 	.EQU __sm_standby=0x0C
+                 	.EQU __sm_ext_standby=0x0E
+                 	.SET power_ctrl_reg=smcr
+                 	#endif
+                 ;#include <delay.h>
+                 ;#include <string.h>
+                 ;#include <alcd.h>
+                 ;
+                 ;// GPS buffer
+                 ;char gps_buffer[120];
+                 ;unsigned char gps_index = 0;
+                 ;bit gps_data_ready = 0;
+                 ;
+                 ;// Time variables
+                 ;unsigned char hour = 0, minute = 0;
+                 ;bit time_valid = 0;
+                 ;
+                 ;// Parse GPS time
+                 ;void parse_gps_time(void)
+                 ; 0000 0011 {
+                 
+                 	.CSEG
+                 _parse_gps_time:
+                 ; .FSTART _parse_gps_time
+                 ; 0000 0012     char *ptr;
+                 ; 0000 0013     unsigned int total_minutes;
+                 ; 0000 0014 
+                 ; 0000 0015     if (strstr(gps_buffer, "$GPRMC") || strstr(gps_buffer, "$GPGGA")) {
+000098 940e 02a6 	CALL __SAVELOCR4
+                 ;	*ptr -> R16,R17
+                 ;	total_minutes -> R18,R19
+00009a 940e 0235 	CALL SUBOPT_0x0
+                +
+00009c e0a0     +LDI R26 , LOW ( _0x4 + ( 0 ) )
+00009d e0b3     +LDI R27 , HIGH ( _0x4 + ( 0 ) )
+                 	__POINTW2MN _0x4,0
+00009e 940e 0186 	CALL _strstr
+0000a0 9730      	SBIW R30,0
+0000a1 f449      	BRNE _0x5
+0000a2 940e 0235 	CALL SUBOPT_0x0
+                +
+0000a4 e0a7     +LDI R26 , LOW ( _0x4 + ( 7 ) )
+0000a5 e0b3     +LDI R27 , HIGH ( _0x4 + ( 7 ) )
+                 	__POINTW2MN _0x4,7
+0000a6 940e 0186 	CALL _strstr
+0000a8 9730      	SBIW R30,0
+0000a9 f409      	BRNE _0x5
+0000aa c03f      	RJMP _0x3
+                 _0x5:
+                 ; 0000 0016         ptr = strchr(gps_buffer, ',');
+0000ab 940e 0235 	CALL SUBOPT_0x0
+0000ad e2ac      	LDI  R26,LOW(44)
+0000ae 940e 016d 	CALL _strchr
+0000b0 018f      	MOVW R16,R30
+                 ; 0000 0017         if (ptr) {
+0000b1 2e00      	MOV  R0,R16
+0000b2 2a01      	OR   R0,R17
+0000b3 f1b1      	BREQ _0x7
+                 ; 0000 0018             ptr++;
+                +
+0000b4 5f0f     +SUBI R16 , LOW ( - 1 )
+0000b5 4f1f     +SBCI R17 , HIGH ( - 1 )
+                 	__ADDWRN 16,17,1
+                 ; 0000 0019             if (strlen(ptr) >= 6) {
+0000b6 01d8      	MOVW R26,R16
+0000b7 940e 017a 	CALL _strlen
+0000b9 9736      	SBIW R30,6
+0000ba f178      	BRLO _0x8
+                 ; 0000 001A                 hour = (ptr[0]-'0')*10 + (ptr[1]-'0');
+0000bb 01d8      	MOVW R26,R16
+0000bc 91ec      	LD   R30,X
+0000bd 940e 023a 	CALL SUBOPT_0x1
+0000bf 81e1      	LDD  R30,Z+1
+0000c0 53e0      	SUBI R30,LOW(48)
+0000c1 0fea      	ADD  R30,R26
+0000c2 2e3e      	MOV  R3,R30
+                 ; 0000 001B                 minute = (ptr[2]-'0')*10 + (ptr[3]-'0');
+0000c3 01f8      	MOVW R30,R16
+0000c4 81e2      	LDD  R30,Z+2
+0000c5 940e 023a 	CALL SUBOPT_0x1
+0000c7 81e3      	LDD  R30,Z+3
+0000c8 53e0      	SUBI R30,LOW(48)
+0000c9 0fea      	ADD  R30,R26
+0000ca 2e6e      	MOV  R6,R30
+                 ; 0000 001C 
+                 ; 0000 001D                 // UTC to Iran Time (+3:30)
+                 ; 0000 001E                 total_minutes = (unsigned int)hour * 60 + minute + 210;
+0000cb 2da3      	MOV  R26,R3
+0000cc e3ec      	LDI  R30,LOW(60)
+0000cd 9fea      	MUL  R30,R26
+0000ce 01f0      	MOVW R30,R0
+0000cf 01df      	MOVW R26,R30
+0000d0 2de6      	MOV  R30,R6
+0000d1 e0f0      	LDI  R31,0
+0000d2 0fea      	ADD  R30,R26
+0000d3 1ffb      	ADC  R31,R27
+0000d4 52ee      	SUBI R30,LOW(-210)
+0000d5 4fff      	SBCI R31,HIGH(-210)
+0000d6 019f      	MOVW R18,R30
+                 ; 0000 001F                 if (total_minutes >= 1440)
+                +
+0000d7 3a20     +CPI R18 , LOW ( 1440 )
+0000d8 e0e5     +LDI R30 , HIGH ( 1440 )
+0000d9 073e     +CPC R19 , R30
+                 	__CPWRN 18,19,1440
+0000da f010      	BRLO _0x9
+                 ; 0000 0020                     total_minutes -= 1440;
+                +
+0000db 5a20     +SUBI R18 , LOW ( 1440 )
+0000dc 4035     +SBCI R19 , HIGH ( 1440 )
+                 	__SUBWRN 18,19,1440
+                 ; 0000 0021 
+                 ; 0000 0022                 hour = total_minutes / 60;
+                 _0x9:
+0000dd 01d9      	MOVW R26,R18
+0000de e3ec      	LDI  R30,LOW(60)
+0000df e0f0      	LDI  R31,HIGH(60)
+0000e0 940e 026f 	CALL __DIVW21U
+0000e2 2e3e      	MOV  R3,R30
+                 ; 0000 0023                 minute = total_minutes % 60;
+0000e3 01d9      	MOVW R26,R18
+0000e4 e3ec      	LDI  R30,LOW(60)
+0000e5 e0f0      	LDI  R31,HIGH(60)
+0000e6 940e 0287 	CALL __MODW21U
+0000e8 2e6e      	MOV  R6,R30
+                 ; 0000 0024 
+                 ; 0000 0025                 time_valid = 1;
+0000e9 9af1      	SBI  0x1E,1
+                 ; 0000 0026             }
+                 ; 0000 0027         }
+                 _0x8:
+                 ; 0000 0028     }
+                 _0x7:
+                 ; 0000 0029 }
+                 _0x3:
+0000ea 940e 02ab 	CALL __LOADLOCR4
+0000ec 940c 019b 	JMP  _0x2040003
+                 ; .FEND
+                 
+                 	.DSEG
+                 _0x4:
+000300           	.BYTE 0xE
+                 ;
+                 ;// UART RX Interrupt
+                 ;interrupt [USART_RXC] void usart_rx_isr(void)
+                 ; 0000 002D {
+                 
+                 	.CSEG
+                 _usart_rx_isr:
+                 ; .FSTART _usart_rx_isr
+0000ee 93aa      	ST   -Y,R26
+0000ef 93ea      	ST   -Y,R30
+0000f0 93fa      	ST   -Y,R31
+0000f1 b7ef      	IN   R30,SREG
+0000f2 93ea      	ST   -Y,R30
+                 ; 0000 002E     char c = UDR0;
+                 ; 0000 002F 
+                 ; 0000 0030     if (c == '$')
+0000f3 931a      	ST   -Y,R17
+                 ;	c -> R17
+0000f4 91e0 00c6 	LDS  R30,198
+0000f6 2f1e      	MOV  R17,R30
+0000f7 3214      	CPI  R17,36
+0000f8 f409      	BRNE _0xC
+                 ; 0000 0031         gps_index = 0;
+0000f9 2444      	CLR  R4
+                 ; 0000 0032 
+                 ; 0000 0033     if (gps_index < sizeof(gps_buffer)-1) {
+                 _0xC:
+0000fa e7e7      	LDI  R30,LOW(119)
+0000fb 164e      	CP   R4,R30
+0000fc f490      	BRSH _0xD
+                 ; 0000 0034         gps_buffer[gps_index++] = c;
+0000fd 2de4      	MOV  R30,R4
+0000fe 9443      	INC  R4
+0000ff e0f0      	LDI  R31,0
+000100 5de5      	SUBI R30,LOW(-_gps_buffer)
+000101 4ffc      	SBCI R31,HIGH(-_gps_buffer)
+000102 8310      	ST   Z,R17
+                 ; 0000 0035         if (c == '\n' || c == '\r') {
+000103 301a      	CPI  R17,10
+000104 f011      	BREQ _0xF
+000105 301d      	CPI  R17,13
+000106 f441      	BRNE _0xE
+                 _0xF:
+                 ; 0000 0036             gps_buffer[gps_index] = '\0';
+000107 2de4      	MOV  R30,R4
+000108 e0f0      	LDI  R31,0
+000109 5de5      	SUBI R30,LOW(-_gps_buffer)
+00010a 4ffc      	SBCI R31,HIGH(-_gps_buffer)
+00010b e0a0      	LDI  R26,LOW(0)
+00010c 83a0      	STD  Z+0,R26
+                 ; 0000 0037             gps_data_ready = 1;
+00010d 9af0      	SBI  0x1E,0
+                 ; 0000 0038             gps_index = 0;
+00010e 2444      	CLR  R4
+                 ; 0000 0039         }
+                 ; 0000 003A     }
+                 _0xE:
+                 ; 0000 003B }
+                 _0xD:
+00010f 9119      	LD   R17,Y+
+000110 91e9      	LD   R30,Y+
+000111 bfef      	OUT  SREG,R30
+000112 91f9      	LD   R31,Y+
+000113 91e9      	LD   R30,Y+
+000114 91a9      	LD   R26,Y+
+000115 9518      	RETI
+                 ; .FEND
+                 ;
+                 ;void main(void)
+                 ; 0000 003E {
+                 _main:
+                 ; .FSTART _main
+                 ; 0000 003F     unsigned int lcd_timer = 0;
+                 ; 0000 0040 
+                 ; 0000 0041     DDRB = 0xFF;
+                 ;	lcd_timer -> R16,R17
+                +
+000116 e000     +LDI R16 , LOW ( 0 )
+000117 e010     +LDI R17 , HIGH ( 0 )
+                 	__GETWRN 16,17,0
+000118 efef      	LDI  R30,LOW(255)
+000119 b9e4      	OUT  0x4,R30
+                 ; 0000 0042 
+                 ; 0000 0043     // USART for 1MHz
+                 ; 0000 0044     UCSR0A = (1<<U2X0);
+00011a e0e2      	LDI  R30,LOW(2)
+00011b 93e0 00c0 	STS  192,R30
+                 ; 0000 0045     UCSR0B = (1<<RXEN0) | (1<<RXCIE0);
+00011d e9e0      	LDI  R30,LOW(144)
+00011e 93e0 00c1 	STS  193,R30
+                 ; 0000 0046     UCSR0C = (1<<UCSZ01) | (1<<UCSZ00);
+000120 e0e6      	LDI  R30,LOW(6)
+000121 93e0 00c2 	STS  194,R30
+                 ; 0000 0047     UBRR0H = 0;
+000123 e0e0      	LDI  R30,LOW(0)
+000124 93e0 00c5 	STS  197,R30
+                 ; 0000 0048     UBRR0L = 12;
+000126 e0ec      	LDI  R30,LOW(12)
+000127 93e0 00c4 	STS  196,R30
+                 ; 0000 0049 
+                 ; 0000 004A     #asm("sei")
+000129 9478      	sei
+                 ; 0000 004B 
+                 ; 0000 004C     // Alphanumeric LCD initialization
+                 ; 0000 004D     // Connections are specified in the
+                 ; 0000 004E     // Project|Configure|C Compiler|Libraries|Alphanumeric LCD menu:
+                 ; 0000 004F     // RS - PORTB Bit 0
+                 ; 0000 0050     // RD - PORTB Bit 1
+                 ; 0000 0051     // EN - PORTB Bit 2
+                 ; 0000 0052     // D4 - PORTB Bit 4
+                 ; 0000 0053     // D5 - PORTB Bit 5
+                 ; 0000 0054     // D6 - PORTB Bit 6
+                 ; 0000 0055     // D7 - PORTB Bit 7
+                 ; 0000 0056     // Characters/line: 16
+                 ; 0000 0057     lcd_init(16);
+00012a e1a0      	LDI  R26,LOW(16)
+00012b 940e 020b 	CALL _lcd_init
+                 ; 0000 0058 
+                 ; 0000 0059     while (1)
+                 _0x13:
+                 ; 0000 005A     {
+                 ; 0000 005B         if (gps_data_ready)
+00012d 9bf0      	SBIS 0x1E,0
+00012e c002      	RJMP _0x16
+                 ; 0000 005C         {
+                 ; 0000 005D             parse_gps_time();
+00012f df68      	RCALL _parse_gps_time
+                 ; 0000 005E             gps_data_ready = 0;
+000130 98f0      	CBI  0x1E,0
+                 ; 0000 005F         }
+                 ; 0000 0060 
+                 ; 0000 0061         lcd_timer++;
+                 _0x16:
+                +
+000131 5f0f     +SUBI R16 , LOW ( - 1 )
+000132 4f1f     +SBCI R17 , HIGH ( - 1 )
+                 	__ADDWRN 16,17,1
+                 ; 0000 0062         if (lcd_timer >= 350)
+                +
+000133 350e     +CPI R16 , LOW ( 350 )
+000134 e0e1     +LDI R30 , HIGH ( 350 )
+000135 071e     +CPC R17 , R30
+                 	__CPWRN 16,17,350
+000136 f180      	BRLO _0x19
+                 ; 0000 0063         {
+                 ; 0000 0064             lcd_timer = 0;
+                +
+000137 e000     +LDI R16 , LOW ( 0 )
+000138 e010     +LDI R17 , HIGH ( 0 )
+                 	__GETWRN 16,17,0
+                 ; 0000 0065 
+                 ; 0000 0066             if (time_valid)
+000139 9bf1      	SBIS 0x1E,1
+00013a c01f      	RJMP _0x1A
+                 ; 0000 0067             {
+                 ; 0000 0068                 lcd_gotoxy(0, 0);
+00013b e0e0      	LDI  R30,LOW(0)
+00013c 93ea      	ST   -Y,R30
+00013d e0a0      	LDI  R26,LOW(0)
+00013e 940e 01bd 	CALL _lcd_gotoxy
+                 ; 0000 0069                 lcd_puts("Time: ");
+                +
+000140 e0ae     +LDI R26 , LOW ( _0x1B + ( 0 ) )
+000141 e0b3     +LDI R27 , HIGH ( _0x1B + ( 0 ) )
+                 	__POINTW2MN _0x1B,0
+000142 940e 01e9 	CALL _lcd_puts
+                 ; 0000 006A                 lcd_putchar((hour / 10) + '0');
+000144 2da3      	MOV  R26,R3
+000145 940e 0241 	CALL SUBOPT_0x2
+                 ; 0000 006B                 lcd_putchar((hour % 10) + '0');
+000147 2da3      	MOV  R26,R3
+000148 940e 0249 	CALL SUBOPT_0x3
+                 ; 0000 006C                 lcd_putchar(':');
+00014a e3aa      	LDI  R26,LOW(58)
+00014b 940e 01d4 	CALL _lcd_putchar
+                 ; 0000 006D                 lcd_putchar((minute / 10) + '0');
+00014d 2da6      	MOV  R26,R6
+00014e 940e 0241 	CALL SUBOPT_0x2
+                 ; 0000 006E                 lcd_putchar((minute % 10) + '0');
+000150 2da6      	MOV  R26,R6
+000151 940e 0249 	CALL SUBOPT_0x3
+                 ; 0000 006F                 lcd_puts("     ");
+                +
+000153 e1a5     +LDI R26 , LOW ( _0x1B + ( 7 ) )
+000154 e0b3     +LDI R27 , HIGH ( _0x1B + ( 7 ) )
+                 	__POINTW2MN _0x1B,7
+000155 940e 0251 	CALL SUBOPT_0x4
+                 ; 0000 0070 
+                 ; 0000 0071                 lcd_gotoxy(0, 1);
+                 ; 0000 0072                 lcd_putsf("GPS Synced ");
+                +
+000157 e8a7     +LDI R26 , LOW ( 2 * _0x0 + ( 27 ) )
+000158 e0b0     +LDI R27 , HIGH ( 2 * _0x0 + ( 27 ) )
+                 	__POINTW2FN _0x0,27
+000159 c00b      	RJMP _0x1E
+                 ; 0000 0073             }
+                 ; 0000 0074             else
+                 _0x1A:
+                 ; 0000 0075             {
+                 ; 0000 0076                 lcd_gotoxy(0, 0);
+00015a e0e0      	LDI  R30,LOW(0)
+00015b 93ea      	ST   -Y,R30
+00015c e0a0      	LDI  R26,LOW(0)
+00015d 940e 01bd 	CALL _lcd_gotoxy
+                 ; 0000 0077                 lcd_puts("Waiting for GPS");
+                +
+00015f e1ab     +LDI R26 , LOW ( _0x1B + ( 13 ) )
+000160 e0b3     +LDI R27 , HIGH ( _0x1B + ( 13 ) )
+                 	__POINTW2MN _0x1B,13
+000161 940e 0251 	CALL SUBOPT_0x4
+                 ; 0000 0078                 lcd_gotoxy(0, 1);
+                 ; 0000 0079                 lcd_putsf(" ");
+                +
+000163 e7af     +LDI R26 , LOW ( 2 * _0x0 + ( 19 ) )
+000164 e0b0     +LDI R27 , HIGH ( 2 * _0x0 + ( 19 ) )
+                 	__POINTW2FN _0x0,19
+                 _0x1E:
+000165 940e 01f8 	CALL _lcd_putsf
+                 ; 0000 007A             }
+                 ; 0000 007B         }
+                 ; 0000 007C 
+                 ; 0000 007D         delay_ms(1);
+                 _0x19:
+000167 e0a1      	LDI  R26,LOW(1)
+000168 e0b0      	LDI  R27,0
+000169 940e 0261 	CALL _delay_ms
+                 ; 0000 007E     }
+00016b cfc1      	RJMP _0x13
+                 ; 0000 007F }
+                 _0x1D:
+00016c cfff      	RJMP _0x1D
+                 ; .FEND
+                 
+                 	.DSEG
+                 _0x1B:
+00030e           	.BYTE 0x1D
+                 
+                 	.CSEG
+                 _strchr:
+                 ; .FSTART _strchr
+00016d 93aa      	ST   -Y,R26
+00016e 91a9          ld   r26,y+
+00016f 91e9          ld   r30,y+
+000170 91f9          ld   r31,y+
+                 strchr0:
+000171 81b0          ld   r27,z
+000172 17ab          cp   r26,r27
+000173 f029          breq strchr1
+000174 9631          adiw r30,1
+000175 23bb          tst  r27
+000176 f7d1          brne strchr0
+000177 27ee          clr  r30
+000178 27ff          clr  r31
+                 strchr1:
+000179 9508          ret
+                 ; .FEND
+                 _strlen:
+                 ; .FSTART _strlen
+00017a 93ba      	ST   -Y,R27
+00017b 93aa      	ST   -Y,R26
+00017c 91a9          ld   r26,y+
+00017d 91b9          ld   r27,y+
+00017e 27ee          clr  r30
+00017f 27ff          clr  r31
+                 strlen0:
+000180 916d          ld   r22,x+
+000181 2366          tst  r22
+000182 f011          breq strlen1
+000183 9631          adiw r30,1
+000184 cffb          rjmp strlen0
+                 strlen1:
+000185 9508          ret
+                 ; .FEND
+                 _strstr:
+                 ; .FSTART _strstr
+000186 93ba      	ST   -Y,R27
+000187 93aa      	ST   -Y,R26
+000188 81aa          ldd  r26,y+2
+000189 81bb          ldd  r27,y+3
+00018a 01cd          movw r24,r26
+                 strstr0:
+00018b 81e8          ld   r30,y
+00018c 81f9          ldd  r31,y+1
+                 strstr1:
+00018d 9171          ld   r23,z+
+00018e 2377          tst  r23
+00018f f411          brne strstr2
+000190 01fc          movw r30,r24
+000191 c009          rjmp strstr3
+                 strstr2:
+000192 916d          ld   r22,x+
+000193 1767          cp   r22,r23
+000194 f3c1          breq strstr1
+000195 9601          adiw r24,1
+000196 01dc          movw r26,r24
+000197 2366          tst  r22
+000198 f791          brne strstr0
+000199 27ee          clr  r30
+00019a 27ff          clr  r31
+                 strstr3:
+                 _0x2040003:
+00019b 9624      	ADIW R28,4
+00019c 9508      	RET
+                 ; .FEND
+                 	#ifndef __SLEEP_DEFINED__
+                 	#endif
+                 
+                 	.DSEG
+                 
+                 	.CSEG
+                 __lcd_write_nibble_G101:
+                 ; .FSTART __lcd_write_nibble_G101
+00019d 93aa      	ST   -Y,R26
+00019e b1e5      	IN   R30,0x5
+00019f 70ef      	ANDI R30,LOW(0xF)
+0001a0 2fae      	MOV  R26,R30
+0001a1 81e8      	LD   R30,Y
+0001a2 7fe0      	ANDI R30,LOW(0xF0)
+0001a3 2bea      	OR   R30,R26
+0001a4 b9e5      	OUT  0x5,R30
+                +
+0001a5 e082     +LDI R24 , LOW ( 2 )
+                +__DELAY_USB_LOOP :
+0001a6 958a     +DEC R24
+0001a7 f7f1     +BRNE __DELAY_USB_LOOP
+                 	__DELAY_USB 2
+0001a8 9a2a      	SBI  0x5,2
+                +
+0001a9 e082     +LDI R24 , LOW ( 2 )
+                +__DELAY_USB_LOOP :
+0001aa 958a     +DEC R24
+0001ab f7f1     +BRNE __DELAY_USB_LOOP
+                 	__DELAY_USB 2
+0001ac 982a      	CBI  0x5,2
+                +
+0001ad e082     +LDI R24 , LOW ( 2 )
+                +__DELAY_USB_LOOP :
+0001ae 958a     +DEC R24
+0001af f7f1     +BRNE __DELAY_USB_LOOP
+                 	__DELAY_USB 2
+0001b0 c082      	RJMP _0x2040001
+                 ; .FEND
+                 __lcd_write_data:
+                 ; .FSTART __lcd_write_data
+0001b1 93aa      	ST   -Y,R26
+0001b2 81a8      	LD   R26,Y
+0001b3 dfe9      	RCALL __lcd_write_nibble_G101
+0001b4 81e8          ld    r30,y
+0001b5 95e2          swap  r30
+0001b6 83e8          st    y,r30
+0001b7 81a8      	LD   R26,Y
+0001b8 dfe4      	RCALL __lcd_write_nibble_G101
+                +
+0001b9 e181     +LDI R24 , LOW ( 17 )
+                +__DELAY_USB_LOOP :
+0001ba 958a     +DEC R24
+0001bb f7f1     +BRNE __DELAY_USB_LOOP
+                 	__DELAY_USB 17
+0001bc c076      	RJMP _0x2040001
+                 ; .FEND
+                 _lcd_gotoxy:
+                 ; .FSTART _lcd_gotoxy
+0001bd 93aa      	ST   -Y,R26
+0001be 81e8      	LD   R30,Y
+0001bf e0f0      	LDI  R31,0
+0001c0 55ed      	SUBI R30,LOW(-__base_y_G101)
+0001c1 4ffc      	SBCI R31,HIGH(-__base_y_G101)
+0001c2 81e0      	LD   R30,Z
+0001c3 81a9      	LDD  R26,Y+1
+0001c4 0fae      	ADD  R26,R30
+0001c5 dfeb      	RCALL __lcd_write_data
+0001c6 8059      	LDD  R5,Y+1
+0001c7 8088      	LDD  R8,Y+0
+0001c8 9622      	ADIW R28,2
+0001c9 9508      	RET
+                 ; .FEND
+                 _lcd_clear:
+                 ; .FSTART _lcd_clear
+0001ca e0a2      	LDI  R26,LOW(2)
+0001cb d08a      	RCALL SUBOPT_0x5
+0001cc e0ac      	LDI  R26,LOW(12)
+0001cd dfe3      	RCALL __lcd_write_data
+0001ce e0a1      	LDI  R26,LOW(1)
+0001cf d086      	RCALL SUBOPT_0x5
+0001d0 e0e0      	LDI  R30,LOW(0)
+0001d1 2e8e      	MOV  R8,R30
+0001d2 2e5e      	MOV  R5,R30
+0001d3 9508      	RET
+                 ; .FEND
+                 _lcd_putchar:
+                 ; .FSTART _lcd_putchar
+0001d4 93aa      	ST   -Y,R26
+0001d5 81a8      	LD   R26,Y
+0001d6 30aa      	CPI  R26,LOW(0xA)
+0001d7 f011      	BREQ _0x2020005
+0001d8 1457      	CP   R5,R7
+0001d9 f048      	BRLO _0x2020004
+                 _0x2020005:
+0001da e0e0      	LDI  R30,LOW(0)
+0001db 93ea      	ST   -Y,R30
+0001dc 9483      	INC  R8
+0001dd 2da8      	MOV  R26,R8
+0001de dfde      	RCALL _lcd_gotoxy
+0001df 81a8      	LD   R26,Y
+0001e0 30aa      	CPI  R26,LOW(0xA)
+0001e1 f409      	BRNE _0x2020007
+0001e2 c050      	RJMP _0x2040001
+                 _0x2020007:
+                 _0x2020004:
+0001e3 9453      	INC  R5
+0001e4 9a28      	SBI  0x5,0
+0001e5 81a8      	LD   R26,Y
+0001e6 dfca      	RCALL __lcd_write_data
+0001e7 9828      	CBI  0x5,0
+0001e8 c04a      	RJMP _0x2040001
+                 ; .FEND
+                 _lcd_puts:
+                 ; .FSTART _lcd_puts
+0001e9 93ba      	ST   -Y,R27
+0001ea 93aa      	ST   -Y,R26
+0001eb 931a      	ST   -Y,R17
+                 _0x2020008:
+0001ec 81a9      	LDD  R26,Y+1
+0001ed 81ba      	LDD  R27,Y+1+1
+0001ee 91ed      	LD   R30,X+
+0001ef 83a9      	STD  Y+1,R26
+0001f0 83ba      	STD  Y+1+1,R27
+0001f1 2f1e      	MOV  R17,R30
+0001f2 30e0      	CPI  R30,0
+0001f3 f019      	BREQ _0x202000A
+0001f4 2fa1      	MOV  R26,R17
+0001f5 dfde      	RCALL _lcd_putchar
+0001f6 cff5      	RJMP _0x2020008
+                 _0x202000A:
+0001f7 c010      	RJMP _0x2040002
+                 ; .FEND
+                 _lcd_putsf:
+                 ; .FSTART _lcd_putsf
+0001f8 93ba      	ST   -Y,R27
+0001f9 93aa      	ST   -Y,R26
+0001fa 931a      	ST   -Y,R17
+                 _0x202000B:
+0001fb 81e9      	LDD  R30,Y+1
+0001fc 81fa      	LDD  R31,Y+1+1
+0001fd 9631      	ADIW R30,1
+0001fe 83e9      	STD  Y+1,R30
+0001ff 83fa      	STD  Y+1+1,R31
+000200 9731      	SBIW R30,1
+000201 91e4      	LPM  R30,Z
+000202 2f1e      	MOV  R17,R30
+000203 30e0      	CPI  R30,0
+000204 f019      	BREQ _0x202000D
+000205 2fa1      	MOV  R26,R17
+000206 dfcd      	RCALL _lcd_putchar
+000207 cff3      	RJMP _0x202000B
+                 _0x202000D:
+                 _0x2040002:
+000208 8118      	LDD  R17,Y+0
+000209 9623      	ADIW R28,3
+00020a 9508      	RET
+                 ; .FEND
+                 _lcd_init:
+                 ; .FSTART _lcd_init
+00020b 93aa      	ST   -Y,R26
+00020c b1e4      	IN   R30,0x4
+00020d 6fe0      	ORI  R30,LOW(0xF0)
+00020e b9e4      	OUT  0x4,R30
+00020f 9a22      	SBI  0x4,2
+000210 9a20      	SBI  0x4,0
+000211 9a21      	SBI  0x4,1
+000212 982a      	CBI  0x5,2
+000213 9828      	CBI  0x5,0
+000214 9829      	CBI  0x5,1
+000215 8078      	LDD  R7,Y+0
+000216 81e8      	LD   R30,Y
+000217 58e0      	SUBI R30,-LOW(128)
+                +
+000218 93e0 03a5+STS __base_y_G101 + ( 2 ) , R30
+                 	__PUTB1MN __base_y_G101,2
+00021a 81e8      	LD   R30,Y
+00021b 54e0      	SUBI R30,-LOW(192)
+                +
+00021c 93e0 03a6+STS __base_y_G101 + ( 3 ) , R30
+                 	__PUTB1MN __base_y_G101,3
+00021e e1a4      	LDI  R26,LOW(20)
+00021f e0b0      	LDI  R27,0
+000220 940e 0261 	CALL _delay_ms
+000222 d038      	RCALL SUBOPT_0x6
+000223 d037      	RCALL SUBOPT_0x6
+000224 d036      	RCALL SUBOPT_0x6
+000225 e2a0      	LDI  R26,LOW(32)
+000226 df76      	RCALL __lcd_write_nibble_G101
+                +
+000227 e281     +LDI R24 , LOW ( 33 )
+                +__DELAY_USB_LOOP :
+000228 958a     +DEC R24
+000229 f7f1     +BRNE __DELAY_USB_LOOP
+                 	__DELAY_USB 33
+00022a e2a8      	LDI  R26,LOW(40)
+00022b df85      	RCALL __lcd_write_data
+00022c e0a4      	LDI  R26,LOW(4)
+00022d df83      	RCALL __lcd_write_data
+00022e e8a5      	LDI  R26,LOW(133)
+00022f df81      	RCALL __lcd_write_data
+000230 e0a6      	LDI  R26,LOW(6)
+000231 df7f      	RCALL __lcd_write_data
+000232 df97      	RCALL _lcd_clear
+                 _0x2040001:
+000233 9621      	ADIW R28,1
+000234 9508      	RET
+                 ; .FEND
+                 
+                 	.DSEG
+                 _gps_buffer:
+00032b           	.BYTE 0x78
+                 __base_y_G101:
+0003a3           	.BYTE 0x4
+                 
+                 	.CSEG
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x0:
+000235 e2eb      	LDI  R30,LOW(_gps_buffer)
+000236 e0f3      	LDI  R31,HIGH(_gps_buffer)
+000237 93fa      	ST   -Y,R31
+000238 93ea      	ST   -Y,R30
+000239 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x1:
+00023a 53e0      	SUBI R30,LOW(48)
+00023b e0aa      	LDI  R26,LOW(10)
+00023c 02ea      	MULS R30,R26
+00023d 01f0      	MOVW R30,R0
+00023e 2fae      	MOV  R26,R30
+00023f 01f8      	MOVW R30,R16
+000240 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:4 WORDS
+                 SUBOPT_0x2:
+000241 e0b0      	LDI  R27,0
+000242 e0ea      	LDI  R30,LOW(10)
+000243 e0f0      	LDI  R31,HIGH(10)
+000244 940e 0282 	CALL __DIVW21
+000246 5de0      	SUBI R30,-LOW(48)
+000247 2fae      	MOV  R26,R30
+000248 cf8b      	RJMP _lcd_putchar
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:4 WORDS
+                 SUBOPT_0x3:
+000249 27bb      	CLR  R27
+00024a e0ea      	LDI  R30,LOW(10)
+00024b e0f0      	LDI  R31,HIGH(10)
+00024c 940e 028a 	CALL __MODW21
+00024e 5de0      	SUBI R30,-LOW(48)
+00024f 2fae      	MOV  R26,R30
+000250 cf83      	RJMP _lcd_putchar
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:2 WORDS
+                 SUBOPT_0x4:
+000251 df97      	RCALL _lcd_puts
+000252 e0e0      	LDI  R30,LOW(0)
+000253 93ea      	ST   -Y,R30
+000254 e0a1      	LDI  R26,LOW(1)
+000255 cf67      	RJMP _lcd_gotoxy
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x5:
+000256 df5a      	RCALL __lcd_write_data
+000257 e0a3      	LDI  R26,LOW(3)
+000258 e0b0      	LDI  R27,0
+000259 940c 0261 	JMP  _delay_ms
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:5 WORDS
+                 SUBOPT_0x6:
+00025b e3a0      	LDI  R26,LOW(48)
+00025c df40      	RCALL __lcd_write_nibble_G101
+                +
+00025d e281     +LDI R24 , LOW ( 33 )
+                +__DELAY_USB_LOOP :
+00025e 958a     +DEC R24
+00025f f7f1     +BRNE __DELAY_USB_LOOP
+                 	__DELAY_USB 33
+000260 9508      	RET
+                 
+                 
+                 	.CSEG
+                 _delay_ms:
+000261 9610      	adiw r26,0
+000262 f039      	breq __delay_ms1
+                 __delay_ms0:
+000263 95a8      	wdr
+                +
+000264 ef8a     +LDI R24 , LOW ( 0xFA )
+000265 e090     +LDI R25 , HIGH ( 0xFA )
+                +__DELAY_USW_LOOP :
+000266 9701     +SBIW R24 , 1
+000267 f7f1     +BRNE __DELAY_USW_LOOP
+                 	__DELAY_USW 0xFA
+000268 9711      	sbiw r26,1
+000269 f7c9      	brne __delay_ms0
+                 __delay_ms1:
+00026a 9508      	ret
+                 
+                 __ANEGW1:
+00026b 95f1      	NEG  R31
+00026c 95e1      	NEG  R30
+00026d 40f0      	SBCI R31,0
+00026e 9508      	RET
+                 
+                 __DIVW21U:
+00026f 2400      	CLR  R0
+000270 2411      	CLR  R1
+000271 e190      	LDI  R25,16
+                 __DIVW21U1:
+000272 0faa      	LSL  R26
+000273 1fbb      	ROL  R27
+000274 1c00      	ROL  R0
+000275 1c11      	ROL  R1
+000276 1a0e      	SUB  R0,R30
+000277 0a1f      	SBC  R1,R31
+000278 f418      	BRCC __DIVW21U2
+000279 0e0e      	ADD  R0,R30
+00027a 1e1f      	ADC  R1,R31
+00027b c001      	RJMP __DIVW21U3
+                 __DIVW21U2:
+00027c 60a1      	SBR  R26,1
+                 __DIVW21U3:
+00027d 959a      	DEC  R25
+00027e f799      	BRNE __DIVW21U1
+00027f 01fd      	MOVW R30,R26
+000280 01d0      	MOVW R26,R0
+000281 9508      	RET
+                 
+                 __DIVW21:
+000282 d015      	RCALL __CHKSIGNW
+000283 dfeb      	RCALL __DIVW21U
+000284 f40e      	BRTC __DIVW211
+000285 dfe5      	RCALL __ANEGW1
+                 __DIVW211:
+000286 9508      	RET
+                 
+                 __MODW21U:
+000287 dfe7      	RCALL __DIVW21U
+000288 01fd      	MOVW R30,R26
+000289 9508      	RET
+                 
+                 __MODW21:
+00028a 94e8      	CLT
+00028b ffb7      	SBRS R27,7
+00028c c004      	RJMP __MODW211
+00028d 95a0      	COM  R26
+00028e 95b0      	COM  R27
+00028f 9611      	ADIW R26,1
+000290 9468      	SET
+                 __MODW211:
+000291 fdf7      	SBRC R31,7
+000292 dfd8      	RCALL __ANEGW1
+000293 dfdb      	RCALL __DIVW21U
+000294 01fd      	MOVW R30,R26
+000295 f40e      	BRTC __MODW212
+000296 dfd4      	RCALL __ANEGW1
+                 __MODW212:
+000297 9508      	RET
+                 
+                 __CHKSIGNW:
+000298 94e8      	CLT
+000299 fff7      	SBRS R31,7
+00029a c002      	RJMP __CHKSW1
+00029b dfcf      	RCALL __ANEGW1
+00029c 9468      	SET
+                 __CHKSW1:
+00029d ffb7      	SBRS R27,7
+00029e c006      	RJMP __CHKSW2
+00029f 95a0      	COM  R26
+0002a0 95b0      	COM  R27
+0002a1 9611      	ADIW R26,1
+0002a2 f800      	BLD  R0,0
+0002a3 9403      	INC  R0
+0002a4 fa00      	BST  R0,0
+                 __CHKSW2:
+0002a5 9508      	RET
+                 
+                 __SAVELOCR4:
+0002a6 933a      	ST   -Y,R19
+                 __SAVELOCR3:
+0002a7 932a      	ST   -Y,R18
+                 __SAVELOCR2:
+0002a8 931a      	ST   -Y,R17
+0002a9 930a      	ST   -Y,R16
+0002aa 9508      	RET
+                 
+                 __LOADLOCR4:
+0002ab 813b      	LDD  R19,Y+3
+                 __LOADLOCR3:
+0002ac 812a      	LDD  R18,Y+2
+                 __LOADLOCR2:
+0002ad 8119      	LDD  R17,Y+1
+0002ae 8108      	LD   R16,Y
+0002af 9508      	RET
+                 
+                 ;END OF CODE MARKER
+                 __END_OF_CODE:
+
+
+RESOURCE USE INFORMATION
+------------------------
+
+Notice:
+The register and instruction counts are symbol table hit counts,
+and hence implicitly used resources are not counted, eg, the
+'lpm' instruction without operands implicitly uses r0 and z,
+none of which are counted.
+
+x,y,z are separate entities in the symbol table and are
+counted separately from r26..r31 here.
+
+.dseg memory usage only counts static data declared with .byte
+
+ATmega328P register use summary:
+r0 :  16 r1 :   5 r2 :   0 r3 :   5 r4 :   6 r5 :   4 r6 :   5 r7 :   2 
+r8 :   4 r9 :   0 r10:   0 r11:   0 r12:   0 r13:   0 r14:   0 r15:   0 
+r16:  13 r17:  22 r18:   7 r19:   4 r20:   0 r21:   0 r22:   7 r23:   3 
+r24:  25 r25:   5 r26:  95 r27:  32 r28:   5 r29:   1 r30: 143 r31:  33 
+x  :   7 y  :  73 z  :  16 
+Registers used: 25 out of 35 (71.4%)
+
+ATmega328P instruction use summary:
+.lds  :   0 .lds.l:   0 .sts  :   0 .sts.l:   0 adc   :   2 add   :   5 
+adiw  :  11 and   :   0 andi  :   2 asr   :   0 bclr  :   0 bld   :   1 
+brbc  :   0 brbs  :   0 brcc  :   1 brcs  :   0 break :   0 breq  :  10 
+brge  :   0 brhc  :   0 brhs  :   0 brid  :   0 brie  :   0 brlo  :   4 
+brlt  :   0 brmi  :   0 brne  :  20 brpl  :   0 brsh  :   1 brtc  :   2 
+brts  :   0 brvc  :   0 brvs  :   0 bset  :   0 bst   :   1 call  :  29 
+cbi   :   6 cbr   :   0 clc   :   0 clh   :   0 cli   :   1 cln   :   0 
+clr   :  13 cls   :   0 clt   :   2 clv   :   0 clz   :   0 com   :   4 
+cp    :   4 cpc   :   2 cpi   :   9 cpse  :   0 dec   :   8 des   :   0 
+eor   :   0 fmul  :   0 fmuls :   0 fmulsu:   0 icall :   0 ijmp  :   0 
+in    :   3 inc   :   4 jmp   :  29 ld    :  29 ldd   :  18 ldi   :  94 
+lds   :   1 lpm   :   9 lsl   :   1 lsr   :   0 mov   :  25 movw  :  21 
+mul   :   1 muls  :   1 mulsu :   0 neg   :   2 nop   :   0 or    :   2 
+ori   :   1 out   :  10 pop   :   0 push  :   0 rcall :  31 ret   :  19 
+reti  :   1 rjmp  :  23 rol   :   3 ror   :   0 sbc   :   1 sbci  :   8 
+sbi   :   7 sbic  :   0 sbis  :   2 sbiw  :   9 sbr   :   1 sbrc  :   1 
+sbrs  :   3 sec   :   0 seh   :   0 sei   :   1 sen   :   0 ser   :   0 
+ses   :   0 set   :   2 sev   :   0 sez   :   0 sleep :   0 spm   :   0 
+st    :  36 std   :   5 sts   :   7 sub   :   1 subi  :  14 swap  :   1 
+tst   :   4 wdr   :   1 
+Instructions used: 62 out of 116 (53.4%)
+
+ATmega328P memory use summary [bytes]:
+Segment   Begin    End      Code   Data   Used    Size   Use%
+---------------------------------------------------------------
+[.cseg] 0x000000 0x000560   1270    106   1376   32768   4.2%
+[.dseg] 0x000100 0x0003a7      0    167    167    2048   8.2%
+[.eseg] 0x000000 0x000000      0      0      0    1024   0.0%
+
+Assembly complete, 0 errors, 7 warnings

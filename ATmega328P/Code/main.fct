@@ -1,0 +1,4 @@
+main DSTACK_USAGE:0 DSTACK_LEVEL:0 FILE:"main.c" LINE:61
+parse_gps_time DSTACK_USAGE:4 DSTACK_LEVEL:4 FILE:"main.c" LINE:16
+strstr DSTACK_USAGE:4 DSTACK_LEVEL:8 FILE:"D:\Installed\CodeVision\lib\string.lib" LINE:3815
+usart_rx_isr DSTACK_USAGE:5 DSTACK_LEVEL:13 FILE:"main.c" LINE:44

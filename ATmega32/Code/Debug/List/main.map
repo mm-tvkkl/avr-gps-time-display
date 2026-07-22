@@ -1,0 +1,44 @@
+RAM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+seg_data                                                                          0x0289      10
+digits                                                                            0x0293       4
+gps_buffer                                                                        0x0297     120
+pos                                                                               0x030F       1
+_base_y                                                                           0x0310       4
+
+EEPROM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+
+Register Allocation
+Variable                                                                          Register  Size
+------------------------------------------------------------------------------------------------
+gps_index                                                                         R5           1
+gps_data_ready                                                                    R2.0      1bit
+hour                                                                              R4           1
+minute                                                                            R7           1
+time_valid                                                                        R2.1      1bit
+_lcd_x                                                                            R6           1
+_lcd_y                                                                            R9           1
+_lcd_maxx                                                                         R8           1
+
+FLASH Allocation [words]
+Function                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+display_digit                                                                     0x000A1     21
+update_display                                                                    0x000B6     19
+parse_gps_time                                                                    0x000C9    121
+usart_rx_isr                                                                      0x00142     39
+main                                                                              0x00169     92
+strchr                                                                            0x001C5     13
+strlen                                                                            0x001D2     12
+strstr                                                                            0x001DE     23
+_lcd_write_nibble_G101                                                            0x001F5     20
+_lcd_write_data                                                                   0x00209     12
+lcd_gotoxy                                                                        0x00215     13
+lcd_clear                                                                         0x00222     10
+lcd_putchar                                                                       0x0022C     21
+lcd_puts                                                                          0x00241     15
+lcd_putsf                                                                         0x00250     19
+lcd_init                                                                          0x00263     42
