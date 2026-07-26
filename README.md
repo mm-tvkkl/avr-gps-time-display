@@ -49,7 +49,10 @@ GPS-Time-Synchronization/
 │
 ├── Hardware Implementation/
 │   ├── 1.jpg
-│   └── ...
+│   ├── 2.jpg
+│   ├── 3.jpg
+│   ├── 4.mp4
+│   └── Implementation_Report.pdf
 │
 ├── Microcontroller_Project_Report.pdf
 │
